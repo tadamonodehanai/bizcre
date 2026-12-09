@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://bizcre.cloud/lp/kokorozashi/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&text=%E5%BF%97&display=swap" rel="stylesheet">
 <!-- GA4：測定IDを入れて有効化（bizcre.cloud と同じIDを使う）
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -29,211 +29,167 @@ window.CONFIG={
   deadline:"2027-01-31T23:59:59+09:00"
 };
 </script>
+<!--
+仕様（このページのルール）
+- 地は1色（#F2F3F6）。青い地は最後の申込の帯だけ。白い箱・黒い帯は使わない
+- 色：墨 #141414／本文 #2A2A30／補足 #63636E／線 #CDD0D9／青 #292E88（ロゴの青。ボタン・強調の帯・数字に使う。青はこの1色だけ）
+- グリッド：最大幅1120px。どのセクションも「左に番号と見出しラベル（200px）＋右に中身」
+- 区切り：セクションの頭に墨の線1本。中の行は薄い線1本。部品は「行のリスト」1種類だけ
+- 文字：見出し 40px／300、行の見出し 20px／500、本文 16px／400、補足 13px。数字はPoppins 300
+- 強弱：大きいのはファーストビュー（88px）と特典の金額（88px）だけ。強調の帯は各セクション1か所まで
+- 余白：セクション上下 112px（スマホ 72px）
+- 動き：0.7秒・cubic-bezier(.2,.7,.2,1)で下から16pxふわっと。画面の下から10%に入ったら
+-->
 <style>
-:root{--blue:#292E88;--navy:#1B1E62;--vivid:#3B5BFF;--ink:#141414;--sub:#5C5C66;--mute:#9A9AA5;--line:#DADDE6;--paper:#F4F5F8;--white:#fff;
---en:"Poppins",sans-serif;--min:"Shippori Mincho B1",serif;--gut:clamp(20px,4.4vw,56px);--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--ground:#F2F3F6;--ink:#141414;--body:#2A2A30;--sub:#63636E;--line:#CDD0D9;--blue:#292E88;--navy:#1E2270;
+--en:"Poppins",sans-serif;--min:"Shippori Mincho B1",serif;--gut:clamp(20px,4.4vw,56px);--label:200px;--ease:cubic-bezier(.2,.7,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-weight:400;font-size:16px;line-height:1.9;letter-spacing:.04em;font-feature-settings:"palt";overflow-x:hidden}
+body{margin:0;background:var(--ground);color:var(--body);font-family:"Noto Sans JP",sans-serif;font-weight:400;font-size:16px;line-height:1.9;letter-spacing:.04em;font-feature-settings:"palt";overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
-p{margin:0}
+p,h1,h2,h3,ol,ul,dl,dd{margin:0}
+ol,ul{padding:0;list-style:none}
 .wrap{width:min(1120px,100% - var(--gut)*2);margin-inline:auto}
-.num{font-family:var(--en)}
-.ph{color:var(--vivid)}
-/* header */
+.num{font-family:var(--en);font-weight:300}
+.k{font-family:var(--min);font-weight:600}
+.hl{white-space:nowrap;background:var(--blue);color:#fff;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ph{color:#3B5BFF}
+
+/* ヘッダー */
 .hd{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;transition:background .3s,box-shadow .3s}
-.hd.on{background:rgba(244,245,248,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.hd.on{background:rgba(242,243,246,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
 .hd .in{width:100%;padding:0 var(--gut);display:flex;justify-content:space-between;align-items:center}
 .logo img{height:22px;width:auto}
 .hd .btn{height:40px;font-size:13px;padding:0 20px}
-/* button */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:62px;padding:0 36px;border-radius:999px;background:var(--blue);color:#fff;font-size:15px;letter-spacing:.06em;font-weight:500;transition:background .3s var(--ease);border:0;cursor:pointer;font-family:inherit}
+
+/* ボタン（1種類） */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:60px;padding:0 36px;border-radius:999px;background:var(--blue);color:#fff;font-size:15px;letter-spacing:.06em;font-weight:500;border:0;cursor:pointer;font-family:inherit;transition:background .3s var(--ease)}
 .btn:hover{background:var(--navy)}
-.btn-w{background:#fff;color:var(--blue)}.btn-w:hover{background:var(--paper)}
 .ar{display:inline-block;width:18px;height:1px;background:currentColor;position:relative;transition:width .3s var(--ease)}
 .ar::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
 .btn:hover .ar{width:28px}
 
-/* 1 hero */
-.hero{position:relative;padding:150px 0 110px;overflow:hidden}
-.hero .kanji{position:absolute;right:-.1em;top:48%;transform:translateY(-50%);font-family:var(--min);font-weight:600;font-size:clamp(340px,58vw,800px);line-height:1;color:transparent;-webkit-text-stroke:1.2px rgba(41,46,136,.2);pointer-events:none;user-select:none}
+/* ファーストビュー */
+.hero{position:relative;padding:168px 0 120px;overflow:hidden}
+.hero .bg{position:absolute;right:-.1em;top:50%;transform:translateY(-50%);font-family:var(--min);font-weight:600;font-size:clamp(340px,56vw,780px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(41,46,136,.22);pointer-events:none;user-select:none}
 .hero .wrap{position:relative}
-.for{font-size:14px;color:var(--sub);margin:0 0 26px}
-.for b{color:var(--blue);font-weight:500;display:inline-block}
-@media (max-width:520px){.for b{display:block}}
-h1{margin:0 0 32px;font-weight:300;font-size:clamp(36px,6.4vw,88px);line-height:1.25;letter-spacing:-.01em}
-h1 .k{font-family:var(--min);font-weight:600}
-h1 .m{background:var(--vivid);color:#fff;font-weight:400;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.hero .lead{max-width:32em;margin:0 0 40px;font-size:clamp(15px,1.4vw,17px);color:#2a2a30}
-.hero .row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.hero .to{font-size:13px;color:var(--sub);margin:0 0 28px}
+.hero .to span{margin-left:1.5em}
+h1{font-size:clamp(38px,6.6vw,88px);font-weight:300;line-height:1.25;letter-spacing:-.01em;color:var(--ink);margin:0 0 36px}
+.hero .lead{max-width:31em;font-size:17px;margin:0 0 44px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .due{font-size:13px;color:var(--sub)}
-.due b{font-family:var(--en);font-weight:500;color:var(--ink);font-size:15px}
+.due .num{font-size:16px;color:var(--ink);font-weight:400;margin-left:6px}
 
-/* 2 who: 大きく言い切る */
-.who{padding:clamp(64px,8vw,110px) 0 0}
-.who h2{margin:0 0 10px;font-size:clamp(26px,3.6vw,46px);font-weight:300;line-height:1.45}
-.who .to{color:var(--sub);font-size:15px;margin:0 0 clamp(36px,5vw,56px)}
-.pains{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.pain{background:#fff;padding:28px 28px 30px;font-size:17px;line-height:1.8}
-.pain b{font-weight:500;color:var(--blue)}
-/* AIの一文：帯で言い切る */
-.punch{margin:clamp(64px,8vw,100px) 0 0;background:var(--ink);color:#fff;padding:clamp(56px,7vw,92px) 0}
-.punch p{font-size:clamp(24px,3.4vw,44px);font-weight:300;line-height:1.55}
-.punch em{font-style:normal;font-weight:500;color:#fff;background:var(--vivid);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* セクションの型（すべて共通） */
+.sec{padding:112px 0}
+.sec .wrap{display:grid;grid-template-columns:var(--label) minmax(0,1fr);gap:0 48px;border-top:1px solid var(--ink);padding-top:28px}
+.lab{font-size:13px;color:var(--sub);line-height:1.6}
+.lab .num{display:block;font-size:13px;color:var(--blue);margin:0 0 2px}
+h2{font-size:clamp(26px,3.2vw,40px);font-weight:300;line-height:1.5;letter-spacing:.02em;color:var(--ink);margin:0 0 14px}
+.intro{color:var(--sub);font-size:15px;margin:0 0 40px}
+.after{margin:40px 0 0;font-size:clamp(20px,2.2vw,26px);font-weight:300;line-height:1.7;color:var(--ink)}
 
-/* 3 learn: 3つの動詞を大きく */
-.learn{background:#fff;padding:clamp(72px,9vw,120px) 0}
-.learn .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:0 0 clamp(36px,5vw,56px)}
-.learn h2{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:500}
-.learn h2 .num{font-size:1.5em;font-weight:300;color:var(--blue);margin-right:.05em}
-.learn .top p{color:var(--sub);font-size:14px}
-.verbs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
-.verb b{display:block;font-size:clamp(40px,5.4vw,72px);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;color:var(--ink)}
-.verb b span{color:var(--blue);font-weight:500}
-.verb p{font-size:15px;color:#2a2a30}
-.base{margin:clamp(36px,5vw,52px) 0 0;font-size:14px;color:var(--sub)}
+/* 部品：行のリスト（すべて共通） */
+.rows>*{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:22px 0;border-top:1px solid var(--line)}
+.rows>*:last-child{border-bottom:1px solid var(--line)}
+.rows .n{font-family:var(--en);font-weight:300;font-size:13px;color:var(--blue);padding-top:5px}
+.rows h3{font-size:20px;font-weight:500;color:var(--ink);line-height:1.6;letter-spacing:.04em}
+.rows p{grid-column:2;font-size:15px}
+.rows.quote h3{font-weight:400}
+.rows.quote h3 b{font-weight:500;color:var(--blue)}
 
-/* 4 method: 4段階は詰めて一気に見せる */
-.method{padding:clamp(64px,8vw,104px) 0}
-.method h2{margin:0 0 6px;font-size:clamp(22px,2.6vw,30px);font-weight:500}
-.method .sub{color:var(--sub);font-size:15px;margin:0 0 36px}
-.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.rung{background:#fff;padding:22px 22px 24px;position:relative}
-.rung:first-child{background:var(--blue);color:#fff}
-.rung:first-child p{color:rgba(255,255,255,.8)}
-.rung b{display:block;font-size:24px;font-weight:500;letter-spacing:.06em;margin:0 0 6px}
-.rung p{font-size:14px;color:var(--sub);line-height:1.75}
-.rung:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:14px;height:14px;background:var(--paper);clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%);z-index:1}
-.method .q{margin:32px 0 0;font-size:clamp(17px,1.8vw,21px)}
-.method .q .k{font-family:var(--min);font-weight:600}
+/* 講師 */
+.teacher{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 44px;align-items:start}
+.teacher img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:30% 40%}
+.tname{font-size:30px;font-weight:400;letter-spacing:.14em;color:var(--ink);margin:0 0 10px}
+.troles{font-size:14px;color:var(--sub);line-height:1.9}
+.tcareer{margin:16px 0 0;font-size:15px}
+.voice{margin:16px 0 0;font-size:15px}
 
-/* 5 tool */
-.tool{background:var(--blue);color:#fff;padding:clamp(64px,8vw,104px) 0}
-.tool .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 72px;align-items:center}
-.tool h2{margin:0 0 16px;font-size:clamp(26px,3.4vw,42px);font-weight:300;line-height:1.45}
-.tool .sub{color:rgba(255,255,255,.78);font-size:15px}
-.tool ul{margin:0;padding:0;list-style:none}
-.tool li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:15px;color:rgba(255,255,255,.85)}
-.tool li:first-child{border-top:1px solid rgba(255,255,255,.2)}
-.tool li b{color:#fff;font-weight:500;margin-right:.6em}
-.free{display:inline-flex;align-items:baseline;gap:8px;margin:28px 0 0;padding:10px 22px;background:#fff;color:var(--blue);font-size:15px}
-.free b{font-family:var(--en);font-weight:400;font-size:36px;line-height:1}
-.tool .name{margin:12px 0 0;font-size:12px;color:rgba(255,255,255,.55)}
+/* 特典の金額 */
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;grid-column:2;margin:6px 0 0}
+.price s{font-size:14px;color:var(--sub)}
+.price b{font-family:var(--en);font-weight:300;font-size:clamp(56px,7.4vw,88px);line-height:1.05;letter-spacing:-.03em;color:var(--blue)}
+.price span{font-size:16px;color:var(--ink)}
+.offerfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:36px 0 0}
+.offerfoot p{font-size:14px}
+.offerfoot .num{font-size:20px;color:var(--ink);font-weight:400;margin-left:8px}
 
-/* 6 teacher + course：まとめて1ブロックに */
-.who2{padding:clamp(64px,8vw,104px) 0}
-.tc{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:32px 64px;align-items:start}
-.tc img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:30% 40%}
-.tlabel{font-size:13px;color:var(--sub);margin:0 0 6px}
-.tname{margin:0 0 12px;font-size:clamp(28px,3vw,36px);font-weight:500;letter-spacing:.14em}
-.troles{font-size:14px;color:var(--sub);line-height:2}
-.career{margin:14px 0 0;font-size:15px}
-.voice{margin:18px 0 0;font-size:16px;line-height:2}
-.course{margin:clamp(48px,6vw,72px) 0 0;background:#fff;padding:clamp(24px,3vw,36px) clamp(22px,3vw,40px);display:grid;grid-template-columns:auto 1fr;gap:10px 40px;align-items:baseline}
-.course h3{margin:0;font-size:17px;font-weight:500;white-space:nowrap}
-.facts{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px}
-.facts b{font-family:var(--en);font-weight:300;font-size:30px;line-height:1;color:var(--blue);margin:0 2px}
-.course .cur,.course .cert{grid-column:2;font-size:14px;color:var(--sub)}
-
-/* 7 offer：いちばん強く */
-.offer{background:#fff;padding:clamp(72px,9vw,120px) 0}
-.offer .head{text-align:center;margin:0 0 clamp(32px,4vw,48px)}
-.offer .head p{font-size:14px;color:var(--sub);margin:0 0 6px}
-.offer h2{margin:0;font-size:clamp(28px,3.6vw,46px);font-weight:300;line-height:1.4}
-.pack{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;border:2px solid var(--ink);max-width:960px;margin:0 auto}
-.pack .it{padding:clamp(26px,3.4vw,40px)}
-.pack .plus{display:flex;align-items:center;font-family:var(--en);font-weight:200;font-size:48px;color:var(--blue);padding:0 4px}
-.it .lab{font-size:14px;font-weight:500;margin:0 0 14px}
-.was{font-size:14px;color:var(--mute);text-decoration:line-through}
-.now{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.now b{font-family:var(--en);font-weight:300;font-size:clamp(54px,7vw,88px);line-height:1;letter-spacing:-.03em;color:var(--blue)}
-.now span{font-size:16px}
-.pack .foot{grid-column:1/-1;background:var(--ink);color:#fff;padding:16px clamp(26px,3.4vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-size:14px}
-.pack .foot b{font-family:var(--en);font-weight:500;font-size:20px;margin-left:8px}
-.offer .go{text-align:center;margin:36px 0 0}
-
-/* 8 apply */
-.apply{padding:clamp(64px,8vw,104px) 0}
-.apply .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px;align-items:start}
-.apply h2{margin:0 0 20px;font-size:clamp(24px,2.8vw,34px);font-weight:400;line-height:1.5}
-.steps3{margin:0;padding:0;list-style:none;font-size:15px}
-.steps3 li{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.steps3 li:first-child{border-top:1px solid var(--line)}
-.steps3 .num{color:var(--blue);font-weight:500}
-.steps3 small{grid-column:2;font-size:13px;color:var(--sub)}
-.fbox{background:#fff;padding:clamp(24px,4vw,44px)}
+/* フォーム */
+.formgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 48px;align-items:start}
 .fl{display:grid;gap:20px}
-.fl label{display:block;font-size:14px;font-weight:500;margin:0 0 7px}
-.fl label em{font-style:normal;font-size:11px;color:var(--blue);margin-left:8px;font-weight:500}
-.fl label i{font-style:normal;font-size:11px;color:var(--mute);margin-left:8px;font-weight:400}
-.fl input[type=text],.fl input[type=email],.fl select,.fl textarea{width:100%;font:inherit;font-size:16px;padding:13px 15px;border:1px solid var(--line);background:var(--paper);border-radius:2px;color:var(--ink)}
-.fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid var(--vivid);outline-offset:-1px;background:#fff}
-.fl textarea{min-height:96px;resize:vertical}
-.agree{font-size:13px;color:var(--sub);display:flex;gap:10px;align-items:flex-start}
+.fl label{display:block;font-size:14px;font-weight:500;color:var(--ink);margin:0 0 7px}
+.fl label em,.fl label i{font-style:normal;font-size:11px;margin-left:8px;font-weight:400}
+.fl label em{color:var(--blue)}.fl label i{color:var(--sub)}
+.fl input[type=text],.fl input[type=email],.fl select,.fl textarea{width:100%;font:inherit;font-size:16px;padding:13px 0;border:0;border-bottom:1px solid var(--ink);background:transparent;border-radius:0;color:var(--ink)}
+.fl select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 0 center/6px 6px no-repeat;padding-right:24px}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-bottom:2px solid var(--blue)}
+.fl textarea{min-height:88px;resize:vertical}
+.agree{font-size:13px;color:var(--sub);display:flex;gap:10px;align-items:flex-start;font-weight:400!important}
 .agree input{margin-top:6px;accent-color:var(--blue)}
-.fbox .btn{width:100%}
-.msg{display:none;padding:22px;background:var(--paper);border-left:3px solid var(--blue);font-size:15px}
+.fl .btn{width:100%}
+.msg{display:none;padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:15px}
 .msg.on{display:block}
-.direct{margin:22px 0 0;font-size:13px;color:var(--sub)}
+.direct{margin:24px 0 0;font-size:13px;color:var(--sub)}
 .direct a{border-bottom:1px solid currentColor}
-.direct code{font-family:var(--en);font-size:13px;background:var(--paper);padding:2px 8px;color:var(--ink)}
+.direct b{font-family:var(--en);font-weight:400;color:var(--ink)}
 
-/* 9 faq：小さく */
-.faq{padding:0 0 clamp(64px,8vw,96px)}
-.faq h2{margin:0 0 14px;font-size:18px;font-weight:500}
+/* よくある質問（行のリストと同じ見た目） */
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-size:15px;font-weight:500;position:relative}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:16px;padding:20px 0;font-size:16px;font-weight:500;color:var(--ink)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"＋";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:300}
-.faq details[open] summary::after{content:"－"}
-.faq .a{padding:0 0 20px;color:#2a2a30;font-size:14px}
+.faq summary .n{font-family:var(--en);font-weight:300;font-size:13px;color:var(--blue);padding-top:3px}
+.faq summary::after{content:"";width:11px;height:11px;margin-top:8px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:13px}
+.faq .a{padding:0 36px 22px 72px;font-size:15px}
 
-/* 10 end */
-.end{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:clamp(80px,10vw,130px) 0}
-.end .kanji{position:absolute;right:-.06em;top:50%;transform:translateY(-50%);font-family:var(--min);font-weight:600;font-size:clamp(300px,44vw,600px);line-height:1;color:rgba(255,255,255,.07);pointer-events:none}
+/* 最後の申込（青い地はここだけ） */
+.end{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:120px 0}
+.end .bg{position:absolute;right:-.08em;top:50%;transform:translateY(-50%);font-family:var(--min);font-weight:600;font-size:clamp(300px,44vw,600px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);pointer-events:none}
 .end .wrap{position:relative}
-.end h2{margin:0 0 16px;font-weight:300;font-size:clamp(30px,4.6vw,58px);line-height:1.35}
-.end h2 .k{font-family:var(--min);font-weight:600}
-.end p{margin:0 0 36px;color:rgba(255,255,255,.8)}
-/* footer */
-.ft{padding:40px 0 52px;font-size:12px;color:var(--sub);line-height:1.9}
-.ft .notes{margin:0 0 24px;padding:0;list-style:none}
+.end h2{color:#fff;font-size:clamp(32px,4.8vw,60px);line-height:1.35;margin:0 0 18px}
+.end p{color:rgba(255,255,255,.8);margin:0 0 40px}
+.end .btn{background:#fff;color:var(--blue)}
+.end .btn:hover{background:var(--ground)}
+
+/* フッター */
+.ft{padding:44px 0 56px;font-size:12px;color:var(--sub);line-height:1.9}
 .ft .notes li{padding-left:1.2em;text-indent:-1.2em}
 .ft .notes li::before{content:"※ "}
-.ft .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;border-top:1px solid var(--line);padding-top:20px}
+.ft .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
 .ft nav{display:flex;gap:22px;flex-wrap:wrap}
+
 .spcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;transform:translateY(120%);transition:transform .4s var(--ease)}
 .spcta.on{transform:none}
-.spcta .btn{width:100%;height:56px;box-shadow:0 12px 30px -10px rgba(27,30,98,.5)}
-/* reveal */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.spcta .btn{width:100%;height:56px;box-shadow:0 12px 30px -10px rgba(30,34,112,.5)}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-/* responsive */
+
 @media (max-width:900px){
- .pains,.verbs{grid-template-columns:1fr}
- .verbs{gap:30px}
- .ladder{grid-template-columns:1fr 1fr}
- .rung:nth-child(2)::after{display:none}
- .tool .grid,.tc,.apply .grid{grid-template-columns:1fr}
- .course{grid-template-columns:1fr}
- .course .cur,.course .cert{grid-column:1}
- .pack{grid-template-columns:1fr}
- .pack .plus{justify-content:center;padding:0;font-size:36px;line-height:1;height:0;position:relative;z-index:1}
- .pack .plus span{background:#fff;padding:0 12px;transform:translateY(-2px)}
- .pack .it+.plus+.it{border-top:1px solid var(--line)}
+ .sec{padding:72px 0}
+ .sec .wrap{grid-template-columns:1fr;padding-top:20px}
+ .lab{margin:0 0 20px;display:flex;gap:10px;align-items:baseline}
+ .lab .num{display:inline;margin:0}
+ .teacher,.formgrid{grid-template-columns:1fr}
  .spcta{display:block}
  .hd .btn{display:none}
 }
 @media (max-width:520px){
  body{font-size:15px}
- .hero{padding:112px 0 80px}
- .ladder{grid-template-columns:1fr}
- .rung::after{display:none}
- .pain{padding:22px}
+ .hero{padding:120px 0 80px}
+ .hero .lead{font-size:15px}
+ h1{font-size:32px}
+ .hero .to span{display:block;margin:0}
+ .rows>*{grid-template-columns:36px minmax(0,1fr);gap:4px 10px}
+ .rows h3{font-size:18px}
+ .faq summary{grid-template-columns:36px minmax(0,1fr) 16px;gap:10px;font-size:15px}
+ .faq .a{padding:0 0 20px 46px}
+ .end{padding:88px 0}
 }
 </style>
 </head>
@@ -244,150 +200,164 @@ h1 .m{background:var(--vivid);color:#fff;font-weight:400;box-decoration-break:cl
 </div></header>
 
 <main>
-<!-- 1 -->
 <section class="hero">
-  <span class="kanji" aria-hidden="true">志</span>
+  <span class="bg" aria-hidden="true">志</span>
   <div class="wrap">
-    <p class="for rv">12月18日　出版記念セミナーにご参加の方へ　<b>参加者限定のご案内</b></p>
-    <h1 class="rv d1">その「<span class="k">志</span>」を、<br><span class="m">顧問先の経営計画</span>に。</h1>
-    <p class="lead rv d2">経営者と一緒に、理念から数字まで1本の計画をつくり、実行まで伴走する。その進め方を、『志の経営』の著者・青木宏人から学ぶ。</p>
-    <div class="row rv d3">
+    <p class="to rv">12月18日 出版記念セミナーにご参加の方へ<span>参加者限定のご案内</span></p>
+    <h1 class="rv">その「<span class="k">志</span>」を、<br><span class="hl">顧問先の経営計画</span>に。</h1>
+    <p class="lead rv">経営者と一緒に、理念から数字まで1本の計画をつくり、実行まで伴走する。その進め方を、『志の経営』の著者・青木宏人から学ぶ。</p>
+    <div class="cta rv">
       <a class="btn js-cta" data-pos="hero" href="#apply">スタートパックを申し込む<span class="ar"></span></a>
-      <p class="due">お申込み期限 <b>2027.1.31</b></p>
+      <p class="due">お申込み期限<span class="num">2027.1.31</span></p>
     </div>
   </div>
 </section>
 
-<!-- 2 -->
-<section class="who"><div class="wrap">
-  <h2 class="rv">顧問先に、こう言われたことはありませんか。</h2>
-  <p class="to rv">中小企業診断士・税理士・社会保険労務士・コンサルタントなど、企業を支援する方へ。</p>
-  <div class="pains">
-    <p class="pain rv">「来年の計画を、一緒に考えてほしい」<br>でも、<b>進め方の型</b>がない。</p>
-    <p class="pain rv d1">数字の相談には乗れる。<br>でも、<b>理念や戦略</b>の話には踏み込めない。</p>
-    <p class="pain rv d2">計画はつくった。<br>でも、<b>その後の伴走</b>が続かない。</p>
-  </div>
-</div>
-<div class="punch"><div class="wrap"><p class="rv">記帳や手続きがAIに置き換わっていく今、<br>残るのは、<em>経営者と一緒に考える仕事</em>です。</p></div></div>
-</section>
-
-<!-- 3 -->
-<section class="learn"><div class="wrap">
-  <div class="top rv"><h2><span class="num">13</span>時間で、身につくこと</h2><p>動画で学ぶオンライン講座。次の面談から、そのまま使えます。</p></div>
-  <div class="verbs">
-    <div class="verb rv"><b><span>つかむ</span></b><p>経営者の話を聞き、数字と現場の両方から、会社の今を整理する。</p></div>
-    <div class="verb rv d1"><b><span>つなぐ</span></b><p>理念・ビジョンから経営戦略、数字の計画まで。ばらばらになりがちな答えを1本の線にする。</p></div>
-    <div class="verb rv d2"><b><span>伴走する</span></b><p>つくった計画を、実行まで毎月一緒に回す。オンラインでの支援の進め方も学ぶ。</p></div>
-  </div>
-  <p class="base rv">土台にあるのは、支援者としての伴走のマインドと、コンプライアンス。</p>
-</div></section>
-
-<!-- 4 -->
-<section class="method"><div class="wrap">
-  <h2 class="rv">4つの段階を、上から順に考える。</h2>
-  <p class="sub rv">上の答えが、下を決めるときの物差しになる。だから、計画がぶれない。</p>
-  <div class="ladder rv">
-    <div class="rung"><b>理念</b><p>何のために、この会社はあるのか。</p></div>
-    <div class="rung"><b>ビジョン</b><p>数年後、どんな会社になっていたいか。</p></div>
-    <div class="rung"><b>経営戦略</b><p>どこで、何を強みに戦うか。何をやらないか。</p></div>
-    <div class="rung"><b>計画</b><p>1年の数字と行動に落とし、毎月確かめる。</p></div>
-  </div>
-  <p class="q rv">経営者の「<span class="k">志</span>」から始めるから、計画が自分ごとになる。</p>
-</div></section>
-
-<!-- 5 -->
-<section class="tool"><div class="wrap grid">
-  <div class="rv">
-    <h2>学んだ型を、そのまま<br>顧問先の支援で使う。</h2>
-    <p class="sub">講座と同じ4つの段階で組み立てた、支援者のためのクラウド。</p>
-    <p class="free">スタートパックなら<b>3</b>か月無料</p>
-    <p class="name">bizcre CLOUD プロフェッショナルプラン</p>
-  </div>
-  <ul class="rv d1">
-    <li><b>1か所にまとまる</b>理念から計画までを、顧問先ごとに。</li>
-    <li><b>まとめて見られる</b>複数の顧問先を、ひとつの画面で。</li>
-    <li><b>月次面談で使える</b>計画と実績を、その場で一緒に見直す。</li>
-  </ul>
-</div></section>
-
-<!-- 6 -->
-<section class="who2"><div class="wrap">
-  <div class="tc">
-    <img class="rv" src="img/aoki.jpg" width="410" height="231" alt="青木宏人">
-    <div class="rv d1">
-      <p class="tlabel">講師</p>
-      <p class="tname">青木 宏人</p>
-      <p class="troles">『志の経営』（同友館）著者<br>志マネジメント株式会社 代表取締役社長／中小企業診断士・ビズクリサポーター／ビズクリクラウド 監修</p>
-      <p class="career">理念・ビジョン・戦略を軸にしたパーパス経営の支援で、累計200社超の経営に伴走。</p>
-      <p class="voice"><span class="ph">（ここに青木さんのひとこと。2〜3行。例：講座に込めた思い、受講してほしい人）</span></p>
-    </div>
-  </div>
-  <div class="course rv">
-    <h3>講座の概要</h3>
-    <p class="facts"><span>オンライン（動画）</span><span>標準<b>13</b>時間</span><span>購入から<b>90</b>日間</span><span>講師　青木宏人 ほか</span></p>
-    <p class="cur">伴走のマインド／オンライン経営支援／現状把握・戦略策定・計画と実行／コンプライアンス</p>
-    <p class="cert">修了後は、面談を経て「認定ビズクリサポーター」として活動する道もあります。講座名：ビズクリメソッド実践講座</p>
+<section class="sec"><div class="wrap">
+  <p class="lab rv"><span class="num">01</span>対象</p>
+  <div>
+    <h2 class="rv">顧問先に、こう言われたことは<br>ありませんか。</h2>
+    <p class="intro rv">中小企業診断士・税理士・社会保険労務士・コンサルタントなど、企業を支援する方へ。</p>
+    <ol class="rows quote rv">
+      <li><span class="n">1</span><h3>「来年の計画を、一緒に考えてほしい」。でも、<b>進め方の型</b>がない。</h3></li>
+      <li><span class="n">2</span><h3>数字の相談には乗れる。でも、<b>理念や戦略</b>の話には踏み込めない。</h3></li>
+      <li><span class="n">3</span><h3>計画はつくった。でも、<b>その後の伴走</b>が続かない。</h3></li>
+    </ol>
+    <p class="after rv">記帳や手続きがAIに置き換わっていく今、残るのは、<span class="hl">経営者と一緒に考える仕事</span>です。</p>
   </div>
 </div></section>
 
-<!-- 7 -->
-<section class="offer"><div class="wrap">
-  <div class="head rv"><p>セミナー参加者限定</p><h2>学ぶと、使うを、まとめて。</h2></div>
-  <div class="pack rv">
-    <div class="it"><p class="lab">オンライン講座</p><p class="was">通常 66,000円（税込）</p><p class="now"><b>55,000</b><span>円（税込）</span></p></div>
-    <div class="plus"><span>＋</span></div>
-    <div class="it"><p class="lab">支援者向けクラウド</p><p class="was">通常 月額11,000円（税込）</p><p class="now"><b>3</b><span>か月無料</span></p></div>
-    <div class="foot"><span>スタートパック　お申込み期限<b>2027.1.31</b></span><span class="js-left"></span></div>
+<section class="sec"><div class="wrap">
+  <p class="lab rv"><span class="num">02</span>身につくこと</p>
+  <div>
+    <h2 class="rv"><span class="num">13</span>時間で、身につく3つのこと。</h2>
+    <p class="intro rv">動画で学ぶオンライン講座。次の面談から、そのまま使えます。</p>
+    <ol class="rows rv">
+      <li><span class="n">1</span><h3>つかむ</h3><p>経営者の話を聞き、数字と現場の両方から、会社の今を整理する。</p></li>
+      <li><span class="n">2</span><h3>つなぐ</h3><p>理念・ビジョンから経営戦略、数字の計画まで。ばらばらになりがちな答えを1本の線にする。</p></li>
+      <li><span class="n">3</span><h3>伴走する</h3><p>つくった計画を、実行まで毎月一緒に回す。オンラインでの支援の進め方も学ぶ。</p></li>
+    </ol>
+    <p class="intro rv" style="margin:20px 0 0">土台にあるのは、支援者としての伴走のマインドと、コンプライアンス。</p>
   </div>
-  <p class="go rv"><a class="btn js-cta" data-pos="offer" href="#apply">スタートパックを申し込む<span class="ar"></span></a></p>
 </div></section>
 
-<!-- 8 -->
-<section class="apply" id="apply"><div class="wrap grid">
-  <div class="rv">
-    <h2>スタートパックを<br>申し込む</h2>
-    <ol class="steps3">
-      <li><span class="num">1</span><span>このフォームから申し込む</span><small>1分ほどで終わります。</small></li>
-      <li><span class="num">2</span><span>事務局からメールが届く</span><small>講座の申込方法（割引のクーポンコード付き）と、クラウドの始め方をお送りします。</small></li>
-      <li><span class="num">3</span><span>学びながら、使い始める</span><small>お支払いは、講座の受講システムで行います。</small></li>
+<section class="sec"><div class="wrap">
+  <p class="lab rv"><span class="num">03</span>考え方</p>
+  <div>
+    <h2 class="rv">4つの段階を、上から順に考える。</h2>
+    <p class="intro rv">上の答えが、下を決めるときの物差しになる。だから、計画がぶれない。</p>
+    <ol class="rows rv">
+      <li><span class="n">1</span><h3>理念</h3><p>何のために、この会社はあるのか。</p></li>
+      <li><span class="n">2</span><h3>ビジョン</h3><p>数年後、どんな会社になっていたいか。</p></li>
+      <li><span class="n">3</span><h3>経営戦略</h3><p>どこで、何を強みに戦うか。何をやらないか。</p></li>
+      <li><span class="n">4</span><h3>計画</h3><p>1年の数字と行動に落とし、毎月確かめる。</p></li>
+    </ol>
+    <p class="after rv">経営者の「<span class="k">志</span>」から始めるから、計画が自分ごとになる。</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="lab rv"><span class="num">04</span>道具</p>
+  <div>
+    <h2 class="rv">学んだ型を、そのまま<br>顧問先の支援で使う。</h2>
+    <p class="intro rv">講座と同じ4つの段階で組み立てた、支援者のためのクラウド（bizcre CLOUD プロフェッショナルプラン）。スタートパックなら<span class="hl">3か月無料</span>です。</p>
+    <ol class="rows rv">
+      <li><span class="n">1</span><h3>1か所にまとまる</h3><p>理念から計画までを、顧問先ごとに1か所にまとめる。</p></li>
+      <li><span class="n">2</span><h3>まとめて見られる</h3><p>複数の顧問先を、ひとつの画面で管理する。</p></li>
+      <li><span class="n">3</span><h3>月次面談で使える</h3><p>計画と実績を、面談の場で一緒に見直す。</p></li>
     </ol>
   </div>
-  <div class="fbox rv d1">
-    <form class="fl" id="f" novalidate>
-      <div><label for="f_name">お名前<em>必須</em></label><input type="text" id="f_name" name="name" autocomplete="name" required></div>
-      <div><label for="f_mail">メールアドレス<em>必須</em></label><input type="email" id="f_mail" name="email" autocomplete="email" required></div>
-      <div><label for="f_org">ご所属（会社名・事務所名）<i>任意</i></label><input type="text" id="f_org" name="organization" autocomplete="organization"></div>
-      <div><label for="f_job">ご職業<em>必須</em></label>
-        <select id="f_job" name="job" required>
-          <option value="">選択してください</option>
-          <option>中小企業診断士</option><option>税理士・公認会計士</option><option>社会保険労務士</option>
-          <option>経営コンサルタント</option><option>金融機関</option><option>商工会・商工会議所</option><option>その他</option>
-        </select></div>
-      <div><label for="f_note">ご質問など<i>任意</i></label><textarea id="f_note" name="note"></textarea></div>
-      <label class="agree"><input type="checkbox" id="f_ok" required><span>ご登録いただいたメールアドレスは、当社の製品・サービスに関するご案内に利用いたします。内容に同意して申し込みます。</span></label>
-      <input type="hidden" name="utm" id="f_utm"><input type="hidden" name="source" value="lp_kokorozashi">
-      <button class="btn" type="submit">スタートパックを申し込む<span class="ar"></span></button>
-    </form>
-    <div class="msg" id="done">お申込みありがとうございます。事務局から、講座の申込方法とクラウドの始め方をメールでお送りします。数日たっても届かない場合は、<span class="js-mail"></span> までご連絡ください。</div>
-    <p class="direct">講座だけを今すぐ申し込む方は、<a class="js-course" data-pos="direct" href="https://bizcre.cloud/method/">講座のページ</a>から。決済時にクーポンコード <code class="js-coupon">METHOD1218</code> を入力してください（クラウドの特典は、このフォームからお申込みください）。</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="lab rv"><span class="num">05</span>講師</p>
+  <div class="teacher rv">
+    <img src="img/aoki.jpg" width="410" height="231" alt="青木宏人">
+    <div>
+      <p class="tname">青木 宏人</p>
+      <p class="troles">『志の経営』（同友館）著者<br>志マネジメント株式会社 代表取締役社長<br>中小企業診断士・ビズクリサポーター／ビズクリクラウド 監修</p>
+      <p class="tcareer">理念・ビジョン・戦略を軸にしたパーパス経営の支援で、累計200社超の経営に伴走。</p>
+      <p class="voice ph">（ここに青木さんのひとこと。2〜3行。例：講座に込めた思い、受講してほしい人）</p>
+    </div>
   </div>
 </div></section>
 
-<!-- 9 -->
-<section class="faq"><div class="wrap">
-  <h2>よくあるご質問</h2>
-  <details><summary>中小企業診断士でなくても受講できますか？</summary><div class="a">はい。税理士・社会保険労務士・コンサルタントなど、企業の経営を支援する方であれば、どなたでも受講できます。</div></details>
-  <details><summary>仕事の合間に受けられますか？</summary><div class="a">動画の講座なので、購入から90日間、好きな時間に見られます。標準の学習時間は13時間です。</div></details>
-  <details><summary>支払い方法は？</summary><div class="a">講座の受講システム内の決済サービス（Stripe）で、カードでお支払いいただきます。決済時にクーポンコードを入力すると、割引後の金額になります。</div></details>
-  <details><summary>クラウドは、3か月を過ぎたらどうなりますか？</summary><div class="a">特典期間のあとは、プランを選んで料金をお支払いいただくことで、続けてご利用いただけます。<span class="ph">（自動で課金されるかどうか、確認して記載）</span></div></details>
-  <details><summary>領収書は発行できますか？</summary><div class="a"><span class="ph">（発行方法を確認して記載）</span></div></details>
+<section class="sec"><div class="wrap">
+  <p class="lab rv"><span class="num">06</span>講座の概要</p>
+  <div>
+    <dl class="rows rv">
+      <div><dt class="n">—</dt><dd><h3>オンライン（動画）・標準 <span class="num">13</span> 時間</h3><p>購入から90日間、好きな時間に見られます。講師は青木宏人 ほか。</p></dd></div>
+      <div><dt class="n">—</dt><dd><h3>カリキュラム</h3><p>伴走のマインド／オンライン経営支援／現状把握・戦略策定・計画と実行／コンプライアンス</p></dd></div>
+      <div><dt class="n">—</dt><dd><h3>修了したあと</h3><p>面談を経て、「認定ビズクリサポーター」として活動する道もあります。講座名：ビズクリメソッド実践講座</p></dd></div>
+    </dl>
+  </div>
 </div></section>
 
-<!-- 10 -->
-<section class="end"><span class="kanji" aria-hidden="true">志</span><div class="wrap">
+<section class="sec"><div class="wrap">
+  <p class="lab rv"><span class="num">07</span>特典</p>
+  <div>
+    <h2 class="rv">セミナー参加者限定の<br>スタートパック。</h2>
+    <p class="intro rv">学ぶ（講座）と、使う（クラウド）を、まとめて始められます。</p>
+    <ol class="rows rv">
+      <li><span class="n">1</span><h3>オンライン講座</h3><div class="price"><s>通常 66,000円（税込）</s><b>55,000</b><span>円（税込）</span></div></li>
+      <li><span class="n">2</span><h3>支援者向けクラウド</h3><div class="price"><s>通常 月額11,000円（税込）</s><b>3</b><span>か月無料</span></div></li>
+    </ol>
+    <div class="offerfoot rv">
+      <p>お申込み期限<span class="num">2027.1.31</span>　<span class="js-left"></span></p>
+      <a class="btn js-cta" data-pos="offer" href="#apply">スタートパックを申し込む<span class="ar"></span></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+  <p class="lab rv"><span class="num">08</span>お申込み</p>
+  <div>
+    <h2 class="rv">スタートパックを申し込む。</h2>
+    <p class="intro rv">送信後、事務局からご案内をお送りします。お支払いは、講座の受講システムで行います。</p>
+    <div class="formgrid">
+      <ol class="rows rv">
+        <li><span class="n">1</span><h3>このフォームから申し込む</h3><p>1分ほどで終わります。</p></li>
+        <li><span class="n">2</span><h3>事務局からメールが届く</h3><p>講座の申込方法（割引のクーポンコード付き）と、クラウドの始め方をお送りします。</p></li>
+        <li><span class="n">3</span><h3>学びながら、使い始める</h3><p>講座で学んだことを、顧問先の支援で使い始めます。</p></li>
+      </ol>
+      <div class="rv">
+        <form class="fl" id="f" novalidate>
+          <div><label for="f_name">お名前<em>必須</em></label><input type="text" id="f_name" name="name" autocomplete="name" required></div>
+          <div><label for="f_mail">メールアドレス<em>必須</em></label><input type="email" id="f_mail" name="email" autocomplete="email" required></div>
+          <div><label for="f_org">ご所属（会社名・事務所名）<i>任意</i></label><input type="text" id="f_org" name="organization" autocomplete="organization"></div>
+          <div><label for="f_job">ご職業<em>必須</em></label>
+            <select id="f_job" name="job" required>
+              <option value="">選択してください</option>
+              <option>中小企業診断士</option><option>税理士・公認会計士</option><option>社会保険労務士</option>
+              <option>経営コンサルタント</option><option>金融機関</option><option>商工会・商工会議所</option><option>その他</option>
+            </select></div>
+          <div><label for="f_note">ご質問など<i>任意</i></label><textarea id="f_note" name="note"></textarea></div>
+          <label class="agree"><input type="checkbox" id="f_ok" required><span>ご登録いただいたメールアドレスは、当社の製品・サービスに関するご案内に利用いたします。内容に同意して申し込みます。</span></label>
+          <input type="hidden" name="utm" id="f_utm"><input type="hidden" name="source" value="lp_kokorozashi">
+          <button class="btn" type="submit">スタートパックを申し込む<span class="ar"></span></button>
+        </form>
+        <div class="msg" id="done">お申込みありがとうございます。事務局から、講座の申込方法とクラウドの始め方をメールでお送りします。数日たっても届かない場合は、<span class="js-mail"></span> までご連絡ください。</div>
+        <p class="direct">講座だけを今すぐ申し込む方は、<a class="js-course" data-pos="direct" href="https://bizcre.cloud/method/">講座のページ</a>から。決済時にクーポンコード <b class="js-coupon">METHOD1218</b> を入力してください（クラウドの特典は、このフォームからお申込みください）。</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec faq"><div class="wrap">
+  <p class="lab rv"><span class="num">09</span>よくあるご質問</p>
+  <div class="rv">
+    <details><summary><span class="n">1</span><span>中小企業診断士でなくても受講できますか？</span></summary><div class="a">はい。税理士・社会保険労務士・コンサルタントなど、企業の経営を支援する方であれば、どなたでも受講できます。</div></details>
+    <details><summary><span class="n">2</span><span>仕事の合間に受けられますか？</span></summary><div class="a">動画の講座なので、購入から90日間、好きな時間に見られます。標準の学習時間は13時間です。</div></details>
+    <details><summary><span class="n">3</span><span>支払い方法は？</span></summary><div class="a">講座の受講システム内の決済サービス（Stripe）で、カードでお支払いいただきます。決済時にクーポンコードを入力すると、割引後の金額になります。</div></details>
+    <details><summary><span class="n">4</span><span>クラウドは、3か月を過ぎたらどうなりますか？</span></summary><div class="a">特典期間のあとは、プランを選んで料金をお支払いいただくことで、続けてご利用いただけます。<span class="ph">（自動で課金されるかどうか、確認して記載）</span></div></details>
+    <details><summary><span class="n">5</span><span>領収書は発行できますか？</span></summary><div class="a"><span class="ph">（発行方法を確認して記載）</span></div></details>
+  </div>
+</div></section>
+
+<section class="end"><span class="bg" aria-hidden="true">志</span><div class="wrap">
   <h2 class="rv">その「<span class="k">志</span>」を、<br>顧問先の経営計画に。</h2>
-  <p class="rv d1">セミナー参加者限定のスタートパックは、2027年1月31日まで。</p>
-  <a class="btn btn-w rv d2 js-cta" data-pos="end" href="#apply">スタートパックを申し込む<span class="ar"></span></a>
+  <p class="rv">セミナー参加者限定のスタートパックは、2027年1月31日まで。</p>
+  <a class="btn rv js-cta" data-pos="end" href="#apply">スタートパックを申し込む<span class="ar"></span></a>
 </div></section>
 </main>
 
@@ -418,19 +388,19 @@ h1 .m{background:var(--vivid);color:#fff;font-weight:400;box-decoration-break:cl
   });
   document.querySelectorAll('.js-cta').forEach(function(a){a.addEventListener('click',function(){ev('cta_apply_click',{pos:a.dataset.pos});});});
   var left=Math.ceil((new Date(C.deadline)-new Date())/864e5);
-  document.querySelectorAll('.js-left').forEach(function(e){e.textContent=left>0?'残り '+left+' 日':'受付は終了しました';});
+  document.querySelectorAll('.js-left').forEach(function(e){e.textContent=left>0?'残り'+left+'日':'受付は終了しました';});
   var hd=document.getElementById('hd'),sp=document.getElementById('spcta'),ap=document.getElementById('apply');
   function onS(){var y=window.scrollY;hd.classList.toggle('on',y>40);
     var r=ap.getBoundingClientRect();sp.classList.toggle('on',y>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0));}
   addEventListener('scroll',onS,{passive:true});onS();
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
   document.querySelectorAll('.rv').forEach(function(e){io.observe(e);});
   var f=document.getElementById('f');
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){return x.type==='checkbox'?!x.checked:!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value));});
-    f.querySelectorAll('[required]').forEach(function(x){x.style.outline='';});
-    if(bad.length){bad.forEach(function(x){x.style.outline='2px solid #E60012';});bad[0].focus();return;}
+    f.querySelectorAll('[required]').forEach(function(x){x.style.borderBottomColor='';x.style.outline='';});
+    if(bad.length){bad.forEach(function(x){if(x.type==='checkbox')x.style.outline='2px solid #E60012';else x.style.borderBottomColor='#E60012';});bad[0].focus();return;}
     var d=new FormData(f);ev('cv_starterpack_submit',{job:d.get('job')});
     function done(){f.style.display='none';document.getElementById('done').classList.add('on');}
     if(C.formAction){
