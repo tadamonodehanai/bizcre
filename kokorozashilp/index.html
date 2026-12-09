@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#292E88">
 <meta property="og:type" content="website">
 <meta property="og:title" content="その「志」を、顧問先の経営計画に。">
-<meta property="og:url" content="https://bizcre.cloud/lp/kokorozashi/">
-<link rel="canonical" href="https://bizcre.cloud/lp/kokorozashi/">
+<meta property="og:url" content="https://bizcre.cloud/lp/seminar-20261218/">
+<link rel="canonical" href="https://bizcre.cloud/lp/seminar-20261218/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
 /* 設置時にここだけ書き換える */
 window.CONFIG={
   /* 申込フォーム：MW WP Form のフォームを置いた WordPress の固定ページ（同じ bizcre.cloud 内） */
-  mwFormPage:"https://bizcre.cloud/lp/kokorozashi-form/",
+  mwFormPage:"https://bizcre.cloud/lp/seminar-20261218-form/",
   mwDoneMark:"mwform-done",              /* 完了画面のURLまたは本文に入れる目印 */
   mailTo:"seminar1218@bizcre.cloud",
   courseUrl:"https://bizcre.cloud/method/",
@@ -423,7 +423,7 @@ html:not(.js) .loader{display:none}
           </select></div>
         <div><label class="t-small" for="f_note">ご質問など<span class="opt">任意</span></label><textarea id="f_note" name="note" placeholder="講座やクラウドについて、聞いておきたいことがあればご記入ください"></textarea></div>
         <label class="agree t-small" id="agree"><input type="checkbox" id="f_ok" required><span>ご登録いただいたメールアドレスは、当社の製品・サービスに関するご案内に利用いたします。内容に同意して申し込みます。</span></label>
-        <input type="hidden" name="utm" id="f_utm"><input type="hidden" name="source" value="lp_kokorozashi">
+        <input type="hidden" name="utm" id="f_utm"><input type="hidden" name="source" value="lp_seminar20261218">
         <p class="ferr t-small" id="ferr" role="alert"></p>
         <button class="btn btn-fill" type="submit" id="fsend"><span class="lb"><span>スタートパックを申し込む</span><span aria-hidden="true">スタートパックを申し込む</span></span><span class="ar">→</span></button>
       </form>
@@ -577,7 +577,7 @@ html:not(.js) .loader{display:none}
       var fd=new FormData();
       [].slice.call(mf.querySelectorAll('input[type=hidden]')).forEach(function(h){if(h.name)fd.append(h.name,h.value);});
       ['name','email','organization','job','note'].forEach(function(k){fd.set(k,d.get(k)||'');});
-      fd.set('utm',d.get('utm')||'');fd.set('source','lp_kokorozashi');
+      fd.set('utm',d.get('utm')||'');fd.set('source','lp_seminar20261218');
       var cb=mf.querySelector('input[type=checkbox][name^="agree"]');if(cb)fd.append(cb.name,cb.value);
       var sb=mf.querySelector('[type=submit][name]');if(sb)fd.append(sb.name,sb.value||'');
       var action=mf.getAttribute('action')||C.mwFormPage;action=new URL(action,C.mwFormPage).toString();
