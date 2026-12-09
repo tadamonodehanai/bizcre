@@ -22,7 +22,9 @@
 <script>
 /* 設置時にここだけ書き換える */
 window.CONFIG={
-  formAction:"",                         /* フォームの送信先（Formspree等）。空のときはメールソフトで送る */
+  /* 申込フォーム：MW WP Form のフォームを置いた WordPress の固定ページ（同じ bizcre.cloud 内） */
+  mwFormPage:"https://bizcre.cloud/lp/kokorozashi-form/",
+  mwDoneMark:"mwform-done",              /* 完了画面のURLまたは本文に入れる目印 */
   mailTo:"seminar1218@bizcre.cloud",
   courseUrl:"https://bizcre.cloud/method/",
   coupon:"METHOD1218",
@@ -215,6 +217,10 @@ html:not(.js) .loader{display:none}
 .fl .agree.err-c{color:#D0021B}
 .fl .btn{width:100%;justify-content:center;height:60px}
 .msg{display:none;padding:24px;background:#fff;border-radius:10px}
+.ferr{display:none;margin:4px 0 0;padding:14px 18px;background:#FDECEE;border-radius:10px;color:#9B0E1E}
+.ferr.on{display:block}
+.ferr a{border-bottom:1px solid currentColor}
+.fl .btn[disabled]{opacity:.6;pointer-events:none}
 .msg.on{display:block}
 .direct{margin:20px 0 0;color:var(--sub)}
 .direct a{border-bottom:1px solid currentColor}
@@ -418,7 +424,8 @@ html:not(.js) .loader{display:none}
         <div><label class="t-small" for="f_note">ご質問など<span class="opt">任意</span></label><textarea id="f_note" name="note" placeholder="講座やクラウドについて、聞いておきたいことがあればご記入ください"></textarea></div>
         <label class="agree t-small" id="agree"><input type="checkbox" id="f_ok" required><span>ご登録いただいたメールアドレスは、当社の製品・サービスに関するご案内に利用いたします。内容に同意して申し込みます。</span></label>
         <input type="hidden" name="utm" id="f_utm"><input type="hidden" name="source" value="lp_kokorozashi">
-        <button class="btn btn-fill" type="submit"><span class="lb"><span>スタートパックを申し込む</span><span aria-hidden="true">スタートパックを申し込む</span></span><span class="ar">→</span></button>
+        <p class="ferr t-small" id="ferr" role="alert"></p>
+        <button class="btn btn-fill" type="submit" id="fsend"><span class="lb"><span>スタートパックを申し込む</span><span aria-hidden="true">スタートパックを申し込む</span></span><span class="ar">→</span></button>
       </form>
       <div class="msg" id="done">お申込みありがとうございます。事務局から、講座の申込方法とクラウドの始め方をメールでお送りします。数日たっても届かない場合は、<span class="js-mail"></span> までご連絡ください。</div>
       <p class="direct t-small">講座だけを今すぐ申し込む方は、<a class="js-course" data-pos="direct" href="https://bizcre.cloud/method/">講座のページ</a>から。決済時にクーポンコード <b class="js-coupon">METHOD1218</b> を入力してください（クラウドの特典は、このフォームからお申込みください）。</p>
@@ -558,16 +565,26 @@ html:not(.js) .loader{display:none}
     req.forEach(function(x){x.classList.remove('err');});agree.classList.remove('err-c');
     var bad=req.filter(function(x){return x.type==='checkbox'?!x.checked:!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value));});
     if(bad.length){bad.forEach(function(x){if(x.type==='checkbox')agree.classList.add('err-c');else x.classList.add('err');});bad[0].focus();return;}
-    var d=new FormData(f);ev('cv_starterpack_submit',{job:d.get('job')});
-    function done(){f.style.display='none';document.getElementById('done').classList.add('on');}
-    if(C.formAction){
-      fetch(C.formAction,{method:'POST',body:d,headers:{'Accept':'application/json'}}).then(function(r){if(r.ok)done();else throw 0;})
-      .catch(function(){alert('送信できませんでした。お手数ですが '+C.mailTo+' までご連絡ください。');});
-    }else{
-      var body=['【スタートパック申込】','お名前：'+d.get('name'),'メール：'+d.get('email'),'ご所属：'+(d.get('organization')||''),'ご職業：'+d.get('job'),'ご質問など：'+(d.get('note')||''),'','('+(d.get('utm')||'direct')+')'].join('\n');
-      location.href='mailto:'+C.mailTo+'?subject='+encodeURIComponent('特典希望：スタートパック申込')+'&body='+encodeURIComponent(body);
-      done();
-    }
+    var d=new FormData(f),err=document.getElementById('ferr'),btn=document.getElementById('fsend');
+    function done(){ev('cv_starterpack_submit',{job:d.get('job')});f.style.display='none';document.getElementById('done').classList.add('on');}
+    function fail(){btn.disabled=false;err.innerHTML='送信できませんでした。お手数ですが、<a href="'+C.mwFormPage+'">こちらの申込ページ</a>からお申し込みいただくか、'+C.mailTo+' までご連絡ください。';err.classList.add('on');}
+    err.classList.remove('on');btn.disabled=true;
+    /* MW WP Form へ送る：①申込ページを読み込み、フォームの合言葉（トークン）を受け取る ②入力内容を入れて同じページへ送信 */
+    fetch(C.mwFormPage,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(html){
+      var doc=new DOMParser().parseFromString(html,'text/html'),mf=doc.querySelector('.mw_wp_form form, form.mw_wp_form, form[action] input[name="mw-wp-form-form-id"]');
+      if(mf&&mf.tagName!=='FORM')mf=mf.form||mf.closest('form');
+      if(!mf)throw 0;
+      var fd=new FormData();
+      [].slice.call(mf.querySelectorAll('input[type=hidden]')).forEach(function(h){if(h.name)fd.append(h.name,h.value);});
+      ['name','email','organization','job','note'].forEach(function(k){fd.set(k,d.get(k)||'');});
+      fd.set('utm',d.get('utm')||'');fd.set('source','lp_kokorozashi');
+      var cb=mf.querySelector('input[type=checkbox][name^="agree"]');if(cb)fd.append(cb.name,cb.value);
+      var sb=mf.querySelector('[type=submit][name]');if(sb)fd.append(sb.name,sb.value||'');
+      var action=mf.getAttribute('action')||C.mwFormPage;action=new URL(action,C.mwFormPage).toString();
+      return fetch(action,{method:'POST',body:fd,credentials:'same-origin'});
+    }).then(function(r){return r.text().then(function(t){return {url:r.url,text:t};});}).then(function(res){
+      if(res.url.indexOf(C.mwDoneMark)>=0||res.text.indexOf(C.mwDoneMark)>=0)done();else fail();
+    }).catch(fail);
   });
 })();
 </script>
