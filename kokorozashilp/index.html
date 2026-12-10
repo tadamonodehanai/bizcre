@@ -43,7 +43,7 @@ document.documentElement.classList.add('js');
    1 読み込み：青い面が画面いっぱい→左下に0〜100%の数字→角丸の面に縮む
    2 見出し：1行ずつ、マスクの下からすっと上がる（1.2秒、行ごとに0.1秒遅らせる）
    3 ファーストビュー：スクロールに合わせて少し縮み（〜0.94倍）、次の面が上に重なる
-   4 声明：スクロールに合わせて、1つ目の文が1行ずつぼかしながら上へ消え、2つ目の文が下からぼかしを解きながら現れる。後ろで細い円と四角の線が描かれる
+   4 声明：1つ目の文は面が止まってから約1画面分そのまま読ませ、そのあと1行ずつぼかしながら上へ消え、2つ目の文が下からぼかしを解きながら現れる。後ろで細い円と四角の線が描かれる
    5 リスト：線が左から伸び、行が順に出る（0.08秒ずつ）
    6 ボタン：文字が上に抜けて、下から同じ文字が入る（0.5秒）
    7 なめらかなスクロール（Lenis）。動きを減らす設定のときは、すべて止める
@@ -139,7 +139,7 @@ html:not(.js) .loader{display:none}
 .js .ch-split.in .li{transform:none}
 
 /* 2 声明（スクロールで文が入れ替わる） */
-.morph{height:240vh;position:relative;margin:0 0 8px}
+.morph{height:320vh;position:relative;margin:0 0 8px}
 .morph .panel{position:sticky;top:8px;height:calc(100svh - 16px);margin:0;display:grid;place-items:center;text-align:center}
 .morph .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .morph .lines *{fill:none;stroke:#C4C8D2;stroke-width:1;vector-effect:non-scaling-stroke}
@@ -539,12 +539,12 @@ html:not(.js) .loader{display:none}
     var mr=morph.getBoundingClientRect(),total=morph.offsetHeight-vh,p=clamp(-mr.top/total);
     lines.forEach(function(l,i){var lp=ease(clamp((p+0.25)*1.4-i*0.12));l[0].style.strokeDashoffset=(l[1]*(1-lp)).toFixed(1);});
     function sm(x){x=clamp(x);return x*x*(3-2*x);}
-    A.forEach(function(c,i){var lp=sm((p-0.22-i*0.05)/0.18);c.style.opacity=(1-lp).toFixed(3);c.style.transform='translateY('+(-28*lp).toFixed(1)+'px)';c.style.filter=lp>0.01?'blur('+(8*lp).toFixed(1)+'px)':'none';});
-    B.forEach(function(c,i){var lp=sm((p-0.5-i*0.05)/0.18);c.style.opacity=lp.toFixed(3);c.style.transform='translateY('+(28*(1-lp)).toFixed(1)+'px)';c.style.filter=lp<0.99?'blur('+(8*(1-lp)).toFixed(1)+'px)':'none';});
-    var a=sm((p-0.22)/0.2),b=sm((p-0.55)/0.2);
+    A.forEach(function(c,i){var lp=sm((p-0.38-i*0.05)/0.16);c.style.opacity=(1-lp).toFixed(3);c.style.transform='translateY('+(-28*lp).toFixed(1)+'px)';c.style.filter=lp>0.01?'blur('+(8*lp).toFixed(1)+'px)':'none';});
+    B.forEach(function(c,i){var lp=sm((p-0.6-i*0.05)/0.16);c.style.opacity=lp.toFixed(3);c.style.transform='translateY('+(28*(1-lp)).toFixed(1)+'px)';c.style.filter=lp<0.99?'blur('+(8*(1-lp)).toFixed(1)+'px)':'none';});
+    var a=sm((p-0.38)/0.18),b=sm((p-0.64)/0.18);
     s1.querySelectorAll('.t-label,.note').forEach(function(e){e.style.opacity=(1-a).toFixed(3);});
     s2.querySelectorAll('.t-label,.note').forEach(function(e){e.style.opacity=b.toFixed(3);});
-    s1.setAttribute('aria-hidden',p>=0.5);s2.setAttribute('aria-hidden',p<0.5);
+    s1.setAttribute('aria-hidden',p>=0.55);s2.setAttribute('aria-hidden',p<0.55);
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
